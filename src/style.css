@@ -1,0 +1,80 @@
+*{
+    text-overflow: ellipsis
+}
+.Father{
+    background-color: #F7e8ec;
+    height: 100vh;
+    overflow: auto;
+    position: relative;
+}
+
+.Spansfather > span{
+    position: relative;
+    display: inline-block;
+    color: #a32c3f;
+    vertical-align: bottom;
+    overflow: hidden;
+    height: 1.25em;
+}
+.Spansfather > span > span{
+    display: block;
+    animation: anim 7s infinite ease;
+}
+
+@keyframes anim{
+    0%{
+        transform: translateY(0%);
+    }
+    25%{
+        transform: translateY(-100%);
+    }
+    50%{
+        transform: translateY(-200%);
+    }
+    75%{
+        transform: translateY(-300%);
+    }
+    
+    100%{
+        transform: translateY(-400%);
+    }
+}
+
+.at{
+    max-width: 1000px;
+    min-width: 300px;
+    will-change: transform, opacity;
+    transform: translateY(24px) scale(0.995);
+    opacity: 0;
+    transition: transform 600ms cubic-bezier(.2,.8,.2,1),
+                opacity 600ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Visible state applied by IntersectionObserver */
+.at--visible{
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    /* gentle floating after entrance */
+    animation: floatUp 6s ease-in-out infinite alternate;
+}
+
+@keyframes floatUp{
+    0%{ transform: translateY(0); }
+    50%{ transform: translateY(-6px); }
+    100%{ transform: translateY(0); }
+}
+
+/* Fallback simple appear animation (kept for older browsers) */
+@keyframes appear{
+    0%{ opacity: 0; transform: translateY(12px); }
+    100%{ opacity: 1; transform: translateY(0); }
+}
+
+.card-truncate{
+    display: -webkit-box;
+    -webkit-line-clamp: 4; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
